@@ -1,0 +1,43 @@
+
+/* Scroll reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Neon mouse glow */
+body::before {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(
+        circle,
+        #00e5ff18,
+        transparent 70%
+    );
+    left: var(--mouse-x, -500px);
+    top: var(--mouse-y, -500px);
+    transform: translate(-50%, -50%);
+    z-index: 0;
+}
+
+/* Smooth card movement */
+.card {
+    transform-style: preserve-3d;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+/* Animated heading glow */
+.hero h1 {
+    text-shadow: 0 0 15px #00e5ff,
+                 0 0 35px #0077ff;
+}
