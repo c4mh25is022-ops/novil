@@ -1,43 +1,204 @@
-
-/* Scroll reveal */
-.reveal {
-    opacity: 0;
-    transform: translateY(50px);
-    transition: all 0.8s ease;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
 
-.reveal.show {
-    opacity: 1;
-    transform: translateY(0);
+body {
+    background: #fffaf5;
+    color: #333;
 }
 
-/* Neon mouse glow */
-body::before {
-    content: "";
-    position: fixed;
-    width: 350px;
-    height: 350px;
-    border-radius: 50%;
-    pointer-events: none;
-    background: radial-gradient(
-        circle,
-        #00e5ff18,
-        transparent 70%
-    );
-    left: var(--mouse-x, -500px);
-    top: var(--mouse-y, -500px);
-    transform: translate(-50%, -50%);
-    z-index: 0;
+header {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px #ddd;
+    position: sticky;
+    top: 0;
+    z-index: 10;
 }
 
-/* Smooth card movement */
-.card {
-    transform-style: preserve-3d;
-    transition: transform 0.2s ease, box-shadow 0.3s ease;
+header h2 {
+    color: #bd6845;
 }
 
-/* Animated heading glow */
+nav a {
+    text-decoration: none;
+    color: #333;
+    margin: 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #bd6845;
+}
+
+.hero {
+    min-height: 350px;
+    background: linear-gradient(90deg, #fff0df, #f8d6bc);
+    display: flex;
+    align-items: center;
+    padding: 50px 10%;
+}
+
 .hero h1 {
-    text-shadow: 0 0 15px #00e5ff,
-                 0 0 35px #0077ff;
+    font-size: 42px;
+    max-width: 550px;
+    color: #333;
+}
+
+.hero p {
+    margin: 20px 0;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.btn {
+    display: inline-block;
+    background: #bd6845;
+    color: white;
+    padding: 13px 25px;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+section {
+    padding: 50px 8%;
+}
+
+section h2 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #777;
+}
+
+.food-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.food-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px #ddd;
+    text-align: center;
+    padding-bottom: 20px;
+}
+
+.food-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+}
+
+.food-card h3 {
+    margin: 15px;
+}
+
+.food-card p {
+    margin: 10px;
+    color: #bd6845;
+    font-weight: bold;
+}
+
+button {
+    background: #bd6845;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover, .btn:hover {
+    background: #93472c;
+}
+
+.cart-row {
+    background: white;
+    padding: 15px;
+    margin: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 8px;
+    gap: 10px;
+}
+
+.cart-row button {
+    padding: 6px 12px;
+}
+
+#cart h3 {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.checkout {
+    background: white;
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #ddd;
+}
+
+.checkout input, .checkout select {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.checkout button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.order-card {
+    background: white;
+    padding: 20px;
+    margin: 15px auto;
+    max-width: 500px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+footer {
+    text-align: center;
+    background: #333;
+    color: white;
+    padding: 20px;
+}
+
+@media(max-width: 650px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .cart-row {
+        flex-wrap: wrap;
+    }
 }

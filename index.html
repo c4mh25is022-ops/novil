@@ -1,378 +1,73 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TECHVERSE | Future Technology</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-body {
-    background: #080b18;
-    color: white;
-}
-
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 22px 8%;
-    background: #10152a;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-}
-
-.logo {
-    font-size: 26px;
-    color: #00e5ff;
-    font-weight: bold;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 22px;
-}
-
-nav a:hover {
-    color: #00e5ff;
-}
-
-.hero {
-    min-height: 520px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 40px 20px;
-    background:
-    linear-gradient(#080b18bb,#080b18dd),
-    url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600")
-    center/cover;
-}
-
-.hero h1 {
-    font-size: clamp(38px, 6vw, 65px);
-    color: #00e5ff;
-    margin-bottom: 20px;
-}
-
-.hero p {
-    font-size: 19px;
-    max-width: 650px;
-    line-height: 1.7;
-}
-
-.btn {
-    margin-top: 30px;
-    padding: 14px 30px;
-    background: #00cfff;
-    color: #07101d;
-    border: none;
-    border-radius: 30px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.btn:hover {
-    background: white;
-}
-
-section {
-    padding: 65px 8%;
-}
-
-.section-title {
-    text-align: center;
-    font-size: 34px;
-    margin-bottom: 35px;
-    color: #00e5ff;
-}
-
-.search {
-    display: block;
-    margin: 0 auto 30px;
-    width: 100%;
-    max-width: 500px;
-    padding: 15px;
-    border-radius: 25px;
-    border: 1px solid #00e5ff;
-    background: #10152a;
-    color: white;
-    outline: none;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 25px;
-}
-
-.card {
-    background: #151c35;
-    border: 1px solid #263b62;
-    border-radius: 15px;
-    overflow: hidden;
-    transition: 0.3s;
-}
-
-.card:hover {
-    transform: translateY(-10px);
-    border-color: #00e5ff;
-    box-shadow: 0 0 20px #00e5ff44;
-}
-
-.card img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-}
-
-.card-content {
-    padding: 22px;
-}
-
-.card h3 {
-    color: #00e5ff;
-    margin-bottom: 12px;
-}
-
-.card p {
-    color: #c4cce0;
-    line-height: 1.6;
-}
-
-.card button {
-    margin-top: 18px;
-    padding: 10px 20px;
-    background: #00cfff;
-    border: none;
-    border-radius: 20px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.about {
-    background: #10152a;
-    text-align: center;
-    line-height: 1.9;
-}
-
-.about p {
-    max-width: 750px;
-    margin: auto;
-    color: #c4cce0;
-}
-
-footer {
-    text-align: center;
-    padding: 25px;
-    background: #050814;
-    color: #9da9c2;
-}
-
-#details {
-    display: none;
-    background: #151c35;
-    border: 1px solid #00e5ff;
-    padding: 25px;
-    border-radius: 15px;
-    margin-top: 30px;
-    line-height: 1.8;
-}
-
-#details h3 {
-    color: #00e5ff;
-    margin-bottom: 10px;
-}
-
-#details button {
-    margin-top: 15px;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 20px;
-    cursor: pointer;
-}
-
-@media(max-width:650px) {
-    header {
-        flex-direction: column;
-        gap: 18px;
-    }
-
-    nav a {
-        margin: 5px;
-        font-size: 13px;
-    }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusBite - Canteen Pre-Ordering</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
 <header>
-    <div class="logo">TECHVERSE 🚀</div>
+    <h2>🍔 CampusBite</h2>
     <nav>
         <a href="#home">Home</a>
-        <a href="#technology">Explore</a>
-        <a href="#about">About</a>
+        <a href="#menu">Food Menu</a>
+        <a href="#orders">My Orders</a>
+        <a href="#cart">Cart (<span id="cart-count">0</span>)</a>
     </nav>
 </header>
 
-<div class="hero" id="home">
-    <h1>WELCOME TO THE FUTURE</h1>
-    <p>
-        Discover amazing technologies changing our world.
-        Explore Artificial Intelligence, Robotics, Space,
-        Virtual Reality and future inventions.
-    </p>
-    <button class="btn" onclick="document.getElementById('technology').scrollIntoView({behavior:'smooth'})">
-        Explore Technologies →
-    </button>
-</div>
-
-<section id="technology">
-
-<h2 class="section-title">🌐 Explore Future Technologies</h2>
-
-<input class="search" type="text"
-id="searchInput"
-placeholder="🔍 Search technologies..."
-oninput="searchTechnology()">
-
-<div class="cards" id="cards">
-
-<div class="card" data-name="artificial intelligence ai">
-<img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600" alt="Artificial intelligence">
-<div class="card-content">
-<h3>🤖 Artificial Intelligence</h3>
-<p>Discover intelligent machines that can learn, understand and solve problems.</p>
-<button onclick="showDetails('AI')">Explore More</button>
-</div>
-</div>
-
-<div class="card" data-name="robotics humanoid robots">
-<img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600" alt="Robot">
-<div class="card-content">
-<h3>🦾 Robotics</h3>
-<p>Explore robots designed to help humans in industries, hospitals and homes.</p>
-<button onclick="showDetails('Robotics')">Explore More</button>
-</div>
-</div>
-
-<div class="card" data-name="space technology">
-<img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600" alt="Space">
-<div class="card-content">
-<h3>🚀 Space Technology</h3>
-<p>Discover satellites, space exploration and the future of human space travel.</p>
-<button onclick="showDetails('Space')">Explore More</button>
-</div>
-</div>
-
-<div class="card" data-name="virtual reality vr">
-<img src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?w=600" alt="Virtual reality">
-<div class="card-content">
-<h3>🥽 Virtual Reality</h3>
-<p>Experience immersive digital environments for learning, training and entertainment.</p>
-<button onclick="showDetails('VR')">Explore More</button>
-</div>
-</div>
-
-<div class="card" data-name="internet of things iot smart homes">
-<img src="https://images.unsplash.com/photo-1558002038-1055907df827?w=600" alt="Smart home">
-<div class="card-content">
-<h3>🏠 Smart Technology</h3>
-<p>Learn how connected devices make homes and cities smarter.</p>
-<button onclick="showDetails('Smart')">Explore More</button>
-</div>
-</div>
-
-<div class="card" data-name="future transportation flying cars">
-<img src="https://images.unsplash.com/photo-1474302770737-173ee21bab63?w=600" alt="Aircraft">
-<div class="card-content">
-<h3>🚁 Future Transportation</h3>
-<p>Explore electric vehicles, autonomous cars and experimental flying vehicles.</p>
-<button onclick="showDetails('Transport')">Explore More</button>
-</div>
-</div>
-
-</div>
-
-<div id="details">
-<h3 id="detailTitle"></h3>
-<p id="detailText"></p>
-<button onclick="closeDetails()">Close</button>
-</div>
-
+<section class="hero" id="home">
+    <div>
+        <h1>Hungry During College Break?</h1>
+        <p>Order your favourite food online.
+           Skip the queue and collect it on time!</p>
+        <a href="#menu" class="btn">Order Now</a>
+    </div>
 </section>
 
-<section class="about" id="about">
-<h2 class="section-title">About TECHVERSE</h2>
-<p>
-TECHVERSE is an educational technology website created
-to introduce students to exciting innovations.
-Our goal is to make learning about science,
-technology and future inventions interesting.
-</p>
+<section id="menu">
+    <h2>Our Food Menu</h2>
+    <p class="subtitle">Choose your favourite food</p>
+
+    <div class="food-container" id="food-list"></div>
+</section>
+
+<section id="cart">
+    <h2>Your Shopping Cart</h2>
+    <div id="cart-items"></div>
+    <h3>Total: ₹<span id="total">0</span></h3>
+
+    <div class="checkout">
+        <h3>Place Your Order</h3>
+        <input type="text" id="student-name"
+               placeholder="Enter your name">
+        <input type="text" id="student-id"
+               placeholder="Enter your college ID">
+        <select id="pickup-time">
+            <option value="">Select Pickup Time</option>
+            <option>10:30 AM</option>
+            <option>11:00 AM</option>
+            <option>12:30 PM</option>
+            <option>1:00 PM</option>
+            <option>2:00 PM</option>
+        </select>
+        <button onclick="placeOrder()">Confirm Order</button>
+    </div>
+</section>
+
+<section id="orders">
+    <h2>My Orders</h2>
+    <div id="order-history">
+        <p>No orders placed yet.</p>
+    </div>
 </section>
 
 <footer>
-<p>© 2026 TECHVERSE | Explore • Learn • Innovate 🚀</p>
+    <p>© 2026 CampusBite | College Canteen Pre-Ordering System</p>
 </footer>
 
-<script>
-
-const information = {
-AI: ["Artificial Intelligence",
-"AI allows computers to perform tasks that normally require human intelligence. Examples include voice assistants, image recognition and language tools."],
-
-Robotics: ["Robotics",
-"Robotics combines engineering, electronics and computer programming to design and control robots."],
-
-Space: ["Space Technology",
-"Space technology includes satellites, rockets, telescopes and spacecraft used to explore space and study Earth."],
-
-VR: ["Virtual Reality",
-"Virtual Reality creates computer-generated environments that people can explore using special headsets."],
-
-Smart: ["Smart Technology",
-"Smart technology connects devices through the Internet of Things. Examples include smart lights, sensors and home security systems."],
-
-Transport: ["Future Transportation",
-"Future transportation research includes electric vehicles, self-driving systems and experimental air mobility."]
-};
-
-function showDetails(type) {
-    document.getElementById("details").style.display = "block";
-    document.getElementById("detailTitle").innerText = information[type][0];
-    document.getElementById("detailText").innerText = information[type][1];
-    document.getElementById("details").scrollIntoView({behavior:"smooth"});
-}
-
-function closeDetails() {
-    document.getElementById("details").style.display = "none";
-}
-
-function searchTechnology() {
-    let value = document.getElementById("searchInput").value.toLowerCase();
-    let cards = document.querySelectorAll(".card");
-
-    cards.forEach(card => {
-        let name = card.dataset.name;
-        card.style.display = name.includes(value) ? "block" : "none";
-    });
-}
-
-</script>
-
+<script src="app.js"></script>
 </body>
 </html>
