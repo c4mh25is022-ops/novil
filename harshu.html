@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MIT CampusBite – Robot Delivery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><b>🤖 MIT CampusBite</b><a href="#student">Student</a><a href="#food">Food</a><a href="#stationery">Stationery</a><a href="#xerox">Xerox</a><a href="#cart">Cart (<span id="cc">0</span>)</a><a href="#track">Live robot</a><a href="#orders">My orders</a></header>
+<main>
+<div class="hero">
+<h1>Your order, delivered to your classroom by a robot.</h1>
+<p>Order food, stationery and Xerox prints without leaving your class. No human delivery – 20 robots carry it from the store to your room.</p>
+<div class="chips"><span class="chip" id="slotChip"></span><span class="chip" id="robotChip"></span>
+<span class="chip">Demo time: <select id="demo" style="width:auto;padding:2px 6px" onchange="refresh()"></select></span></div>
+<div class="rules"><b>Rules:</b> Rooms 100–450 only · Delivery inside the library is <b>Not Allowed</b> · MBA and MCA students are <b>not allowed</b> to book · Orders only in break slots · Minimum 2 items for robot delivery (a single item – collect it from the store).</div>
+</div>
+
+<section id="student"><h2>Student details</h2>
+<div class="card"><div class="grid2">
+<div><label for="sn">Student name</label><input id="sn" placeholder="e.g. Ananya R"></div>
+<div><label for="usn">USN</label><input id="usn" placeholder="e.g. 1MI23CS045"></div>
+<div><label for="dep">Department</label><select id="dep"></select></div>
+<div><label for="role">I am a</label><select id="role"><option>Student</option><option>Library staff / user</option></select></div>
+<div><label for="where">Deliver to</label><select id="where"><option value="room">Classroom / room</option><option value="lib">Inside the library</option></select></div>
+<div><label for="room">Room number (100–450)</label><input id="room" type="number" min="100" max="450" placeholder="100 – 450"></div>
+</div><div style="margin-top:12px"><button onclick="saveStudent()">Save details</button></div>
+<div class="msg" id="smsg"></div></div></section>
+
+<section id="food"><h2>Food</h2><p class="tag">Annapoorna Canteen – scroll each column to see all items.</p>
+<div class="cols" id="foodCols"></div></section>
+
+<section id="stationery"><h2>Stationery</h2><p class="tag">Paper Plus Stationery</p><div class="stat" id="statGrid"></div></section>
+
+<section id="xerox"><h2>Xerox &amp; printing</h2><p class="tag">Xerox Express</p>
+<div class="card"><div class="grid2">
+<div><label for="xf">Document (PDF or image)</label><input id="xf" type="file" accept=".pdf,image/*"></div>
+<div><label for="xp">Pages</label><input id="xp" type="number" min="1" value="10"></div>
+<div><label for="xc">Copies</label><input id="xc" type="number" min="1" value="2"></div>
+<div><label for="xs">Sides</label><select id="xs"><option>Front only</option><option selected>Front and back</option></select></div>
+<div><label for="xt">Print type</label><select id="xt"><option value="2">Black &amp; white (₹2/page)</option><option value="10">Colour (₹10/page)</option></select></div>
+</div><p>Price: <b id="xprice"></b></p><button onclick="addXerox()">Add Xerox to cart</button></div></section>
+
+<section id="cart"><h2>Your cart</h2>
+<div class="card"><div id="cartBody"></div>
+<label for="pm">Payment (paid to the robot on arrival)</label>
+<select id="pm"><option value="COD">Cash on delivery</option><option value="UPI">Scan QR on robot (UPI)</option></select>
+<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button onclick="placeOrder()">Confirm &amp; book order</button><button class="alt" onclick="cart=[];renderCart()">Clear cart</button></div>
+<div class="msg" id="cmsg"></div></div></section>
+
+<section id="track"><h2>Live robot location</h2>
+<svg id="map" viewBox="0 0 620 220" role="img" aria-label="Campus map with robot positions">
+<rect x="10" y="95" width="70" height="55" rx="6" fill="#f2b134" opacity=".35"/><text x="14" y="168">Stores</text>
+<rect x="500" y="20" width="110" height="80" rx="6" fill="#0f6b5c" opacity=".3"/><text x="520" y="116">College</text>
+<path id="road" d="M45 125 C140 125 160 190 270 170 S430 130 480 105 S540 70 570 60" fill="none" stroke="#9aa8a2" stroke-width="10" stroke-linecap="round"/>
+<path d="M45 125 C140 125 160 190 270 170 S430 130 480 105 S540 70 570 60" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 8"/>
+<text x="235" y="200">Campus gate</text><text x="330" y="118">Entering college</text><text x="520" y="52">Room corridor</text>
+<g id="dots"></g></svg>
+<p class="tag" id="trackTxt">No robot on the road right now. Book an order to see it move.</p></section>
+
+<section id="orders"><h2>My orders</h2><div id="ordList"><p class="tag">No orders yet.</p></div></section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

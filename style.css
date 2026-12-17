@@ -1,204 +1,47 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-body {
-    background: #fffaf5;
-    color: #333;
-}
-
-header {
-    background: white;
-    padding: 20px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 2px 8px #ddd;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-}
-
-header h2 {
-    color: #bd6845;
-}
-
-nav a {
-    text-decoration: none;
-    color: #333;
-    margin: 10px;
-    font-weight: bold;
-}
-
-nav a:hover {
-    color: #bd6845;
-}
-
-.hero {
-    min-height: 350px;
-    background: linear-gradient(90deg, #fff0df, #f8d6bc);
-    display: flex;
-    align-items: center;
-    padding: 50px 10%;
-}
-
-.hero h1 {
-    font-size: 42px;
-    max-width: 550px;
-    color: #333;
-}
-
-.hero p {
-    margin: 20px 0;
-    font-size: 18px;
-    line-height: 1.6;
-}
-
-.btn {
-    display: inline-block;
-    background: #bd6845;
-    color: white;
-    padding: 13px 25px;
-    text-decoration: none;
-    border-radius: 6px;
-}
-
-section {
-    padding: 50px 8%;
-}
-
-section h2 {
-    text-align: center;
-    margin-bottom: 15px;
-}
-
-.subtitle {
-    text-align: center;
-    margin-bottom: 30px;
-    color: #777;
-}
-
-.food-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 25px;
-}
-
-.food-card {
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 3px 12px #ddd;
-    text-align: center;
-    padding-bottom: 20px;
-}
-
-.food-card img {
-    width: 100%;
-    height: 170px;
-    object-fit: cover;
-}
-
-.food-card h3 {
-    margin: 15px;
-}
-
-.food-card p {
-    margin: 10px;
-    color: #bd6845;
-    font-weight: bold;
-}
-
-button {
-    background: #bd6845;
-    color: white;
-    border: none;
-    padding: 11px 20px;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-button:hover, .btn:hover {
-    background: #93472c;
-}
-
-.cart-row {
-    background: white;
-    padding: 15px;
-    margin: 10px 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-radius: 8px;
-    gap: 10px;
-}
-
-.cart-row button {
-    padding: 6px 12px;
-}
-
-#cart h3 {
-    margin-top: 20px;
-    text-align: center;
-}
-
-.checkout {
-    background: white;
-    max-width: 450px;
-    margin: 30px auto;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px #ddd;
-}
-
-.checkout input, .checkout select {
-    width: 100%;
-    padding: 13px;
-    margin: 10px 0;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-}
-
-.checkout button {
-    width: 100%;
-    margin-top: 10px;
-}
-
-.order-card {
-    background: white;
-    padding: 20px;
-    margin: 15px auto;
-    max-width: 500px;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px #ddd;
-}
-
-footer {
-    text-align: center;
-    background: #333;
-    color: white;
-    padding: 20px;
-}
-
-@media(max-width: 650px) {
-    header {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    nav a {
-        display: inline-block;
-        margin: 5px;
-    }
-
-    .hero h1 {
-        font-size: 30px;
-    }
-
-    .cart-row {
-        flex-wrap: wrap;
-    }
-}
+:root{--bg:#f1f5ef;--card:#fff;--ink:#10241f;--mut:#5b6b66;--pri:#0f6b5c;--acc:#f2b134;--bad:#b4381a;--ok:#177a3c;--line:#d8e0da;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a17;--card:#152622;--ink:#e8f1ed;--mut:#9db0a9;--pri:#4cc2ab;--line:#27403a;--bad:#ff8a65;--ok:#6fdc8f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1a17;--card:#152622;--ink:#e8f1ed;--mut:#9db0a9;--pri:#4cc2ab;--line:#27403a;--bad:#ff8a65;--ok:#6fdc8f;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0 0 .4em;line-height:1.15}
+header{position:sticky;top:0;z-index:5;background:var(--pri);color:#fff;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:10px 20px}
+header b{font:800 20px "Bricolage Grotesque",sans-serif;margin-right:auto}
+header a{color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+main{max-width:1180px;margin:auto;padding:0 16px 40px}
+section{margin-top:34px}
+.hero{padding:36px 0 6px}.hero h1{font-size:clamp(30px,5vw,52px);max-width:16ch}
+.hero p{color:var(--mut);max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{padding:6px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.chip.open{border-color:var(--ok);color:var(--ok)}.chip.closed{border-color:var(--bad);color:var(--bad)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.rules{border-left:5px solid var(--bad);background:var(--card);padding:12px 16px;border-radius:8px;font-size:15px}
+.rules b{color:var(--bad)}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 3px}
+input,select,button{font:inherit}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+button{cursor:pointer;border:0;border-radius:8px;padding:9px 14px;background:var(--pri);color:#fff;font-weight:600}
+button.alt{background:transparent;color:var(--bad);border:1px solid var(--bad)}button.sm{padding:5px 10px}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 16px}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.col{max-height:430px;overflow-y:auto;padding:0}
+.col h3{position:sticky;top:0;background:var(--pri);color:#fff;margin:0;padding:10px 14px;border-radius:14px 14px 0 0;z-index:1}
+.item{padding:10px 14px;border-bottom:1px solid var(--line);display:grid;gap:6px}
+.item .r{display:flex;justify-content:space-between;gap:8px;align-items:center}.item .p{font-weight:800}
+.item select{padding:5px}
+.stat{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.msg{margin-top:10px;padding:10px 12px;border-radius:8px;font-weight:600;display:none}
+.msg.bad{display:block;background:#b4381a22;color:var(--bad)}.msg.good{display:block;background:#177a3c22;color:var(--ok)}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--acc);transition:width .6s}
+.pay{border:2px dashed var(--pri);border-radius:10px;padding:12px;margin-top:10px;text-align:center}
+.pay svg{width:150px;height:150px;background:#fff;padding:6px;border-radius:6px}
+.ord{margin-bottom:12px}.tag{font-size:13px;color:var(--mut)}
+.tg{font-weight:800}.cancelled{opacity:.6}
+#map{width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+#map text{fill:var(--ink);font:600 11px "Hanken Grotesk",sans-serif}
+@media(max-width:900px){.cols{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.cols{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
